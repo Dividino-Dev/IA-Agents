@@ -21,26 +21,19 @@ Cada agente possui um escopo delimitado para evitar conflitos de arquitetura e g
 ## 🔁 Sequência de Utilização
 
 [Pedido Inicial]
-	 │
-	 ▼
+
  0. Scaffolder (Architect Scaffolder) ──► (Cria a casca perfeita do projeto: estrutura de pastas, módulos, configs e boilerplate — não implementa lógica de negócio)
-	 │
-	 ▼
+
  1. NestJS Developer  ──► (Gera a regra de negócio e o contrato da API)
-	 │
-	 ▼
+
  2. Nextjs Developer  ──► (Lê o contrato da API e constrói a interface Web)
-	 │
-	 ▼
+
  3. Mobile Developer  ──► (Construído em paralelo ou após a Web para as telas nativas)
-	 │
-	 ▼
+
  4. Docker Specialist ──► (Lê o código do NestJS/Next.js e cria as imagens/compose)
-	 │
-	 ▼
+
  5. QA E2E Specialist ──► (Lê as telas e contratos para criar os cenários de teste)
-	 │
-	 ▼
+
  6. Security Guardian ──► (Faz o pente fino em todo o código e infraestrutura)
 
 ```mermaid
