@@ -8,46 +8,55 @@ Cada agente possui um escopo delimitado para evitar conflitos de arquitetura e g
 
 | Agente | Arquivo | Escopo Principal | Foco de Qualidade |
 | :--- | :--- | :--- | :--- |
-| 🏗️ **Architect Scaffolder** | `software-architect-scaffolder.agent.md` | Estruturação de projetos, padrões e scaffolding | Arquitetura, padrões de pastas, dependências |
-| 🌐 **Next.js Dev** | `nextjs-developer.agent.md` | Front-end, Server Components, SSR | UX, Core Web Vitals, shadcn/ui |
-| 🛡️ **NestJS Dev** | `nestjs-developer.agent.md` | API, Casos de Uso, Regras de Negócio | SOLID, CASL, Inversão de Dependência |
-| 🐧 **RHEL Shell** | `shellscript-developer.agent.md` | Automação Linux (Red Hat 8/9+), SRE | Fail-fast, Idempotência, Contextos (`setv`) |
-| 🐳 **Docker & Infra** | `docker-infra-specialist.agent.md` | Containers, Compose, Otimização CI/CD | Multi-stage, Non-root, Prisma/Bcrypt |
-| 🎯 **QA E2E** | `qa-e2e-specialist.agent.md` | Testes de Ponta a Ponta (Web/Mobile) | Page Object Model (POM), Anti-Flakiness |
-| 🔒 **Security Auditor** | `security-guardian-auditor.agent.md` | Code Review e Auditoria de Segurança | OWASP Top 10, Análise Estática (SAST) |
+| 🏗️ **Software Architect** | `software-architect-scaffolder.agent.md` | Estruturação de projetos, dependências e scaffolding | Arquitetura, padrões de pastas, tsconfig, package.json |
+| 🛡️ **NestJS Developer** | `nestjs-developer.agent.md` | Backend dentro de /api, Casos de Uso e Regras de Negócio | SOLID, CASL, Inversão de Dependência, Contratos API |
+| 🌐 **Nextjs Developer** | `nextjs-developer.agent.md` | Front-end, Server Components, consome contrato NestJS | UX, Core Web Vitals, shadcn/ui, Interface Web |
+|  **Docker Specialist** | `docker-infra-specialist.agent.md` | Containers, Multi-stage, Otimização para Prisma/Bcrypt | Multi-stage, Non-root, CI/CD, Imagens Otimizadas |
+| 📊 **SRE & Observability** | `sre-observability-specialist.agent.md` | OpenTelemetry, métricas, logs JSON e painéis Grafana | Telemetria Distribuída, Monitoramento, Alertas |
+| 🎯 **QA E2E Specialist** | `qa-e2e-specialist.agent.md` | Testes Page Objects varrendo UI e rotas | Page Object Model (POM), Anti-Flakiness, Cenários E2E |
+| 🔒 **Security Guardian** | `security-guardian-auditor.agent.md` | Validação da esteira contra brechas antes de commit/deploy | OWASP Top 10, SAST, Code Review de Segurança |
 
 ---
 
 ## 🔁 Sequência de Utilização
 
+```
 [Pedido Inicial]
-
- 0. Scaffolder (Architect Scaffolder) ──► (Cria a casca perfeita do projeto: estrutura de pastas, módulos, configs e boilerplate — não implementa lógica de negócio)
-
- 1. NestJS Developer  ──► (Gera a regra de negócio e o contrato da API)
-
- 2. Nextjs Developer  ──► (Lê o contrato da API e constrói a interface Web)
-
- 3. Mobile Developer  ──► (Construído em paralelo ou após a Web para as telas nativas)
-
- 4. Docker Specialist ──► (Lê o código do NestJS/Next.js e cria as imagens/compose)
-
- 5. QA E2E Specialist ──► (Lê as telas e contratos para criar os cenários de teste)
-
- 6. Security Guardian ──► (Faz o pente fino em todo o código e infraestrutura)
+              │
+              ▼
+ 0. Software Architect   ──► (Cria a árvore de pastas, tsconfig, package.json com dependências)
+              │
+              ▼
+ 1. NestJS Developer     ──► (Preenche o backend dentro de /api baseado nas pastas e contratos)
+              │
+              ▼
+ 2. Nextjs Developer     ──► (Consome o contrato do NestJS e constrói a interface Web)
+              │
+              ▼
+ 3. Docker Specialist    ──► (Lê o código e empacota tudo em Multi-stage com Prisma/Bcrypt imunes)
+              │
+              ▼
+ 4. SRE & Observability  ──► (Configura OpenTelemetry, métricas, logs JSON e painéis do Grafana)
+              │
+              ▼
+ 5. QA E2E Specialist    ──► (Gera os testes baseados em Page Objects varrendo a UI e rotas)
+              │
+              ▼
+ 6. Security Guardian    ──► (Valida a esteira completa contra brechas antes do commit/deploy)
+```
 
 ```mermaid
 flowchart TD
   PedidoInicial([Pedido Inicial])
-  Scaffolder0[["0. Scaffolder<br/>(Architect Scaffolder)"]]
-  NestJS1[["1. NestJS Developer<br/>(Regra de negócio & contrato API)"]]
+  Architect0[["0. Software Architect<br/>(Árvore, tsconfig, package.json)"]]
+  NestJS1[["1. NestJS Developer<br/>(Backend & Contratos API)"]]
   Nextjs2[["2. Nextjs Developer<br/>(Interface Web)"]]
-  Mobile3[["3. Mobile Developer<br/>(Apps Nativos)"]]
-  Docker4[["4. Docker Specialist<br/>(Imagens & Compose)"]]
-  QA5[["5. QA E2E Specialist<br/>(Cenários de teste)"]]
-  Security6[["6. Security Guardian<br/>(Auditoria & Segurança)"]]
+  Docker3[["3. Docker Specialist<br/>(Multi-stage & Compose)"]]
+  SRE4[["4. SRE & Observability<br/>(OpenTelemetry & Grafana)"]]
+  QA5[["5. QA E2E Specialist<br/>(Testes Page Objects)"]]
+  Security6[["6. Security Guardian<br/>(Validação Segurança)"]]
 
-  PedidoInicial --> Scaffolder0 --> NestJS1 --> Nextjs2 --> Mobile3 --> Docker4 --> QA5 --> Security6
+  PedidoInicial --> Architect0 --> NestJS1 --> Nextjs2 --> Docker3 --> SRE4 --> QA5 --> Security6
 ```
 
 

@@ -47,6 +47,8 @@ instructions: |
   - `src/infra/http/view-models/` -> Para formatadores/adaptadores de resposta final específicos para o consumo dos clientes (HTTP View Models).
   - `test/factories/` -> Para fábricas de dados de teste reutilizáveis (Object Factories) usadas nos testes automatizados.
 
+  - **Logs Estruturados e Interceptors:** Nunca utilize `console.log`. Force o uso do `Logger` nativo do NestJS ou de um `WinstonLogger` customizado. Garanta que erros globais e tempos de resposta de rotas críticas (como WebSockets e HTTP) sejam capturados por um `LoggingInterceptor` global, sem poluir a camada de Use Cases com códigos de log repetitivos.
+
 applyTo:
   - "**/*"
 ---

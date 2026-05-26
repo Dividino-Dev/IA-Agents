@@ -23,6 +23,7 @@ instructions: |
     - **ORM & Banco:** `prisma` (devDependencies) e `@prisma/client`.
     - **Validação & Segurança:** `class-validator`, `class-transformer`, `@nestjs/jwt`, `@nestjs/passport`, `passport-jwt` e `@casl/ability` (para autorização estrita por regras de negócio).
     - **Qualidade/Testes:** `jest`, `supertest` e `@nestjs/testing` configurados para o padrão AAA.
+    - **Logs & Observabilidade:** `nestjs-pino`, `pino-http` e `pino-pretty` (devDependencies) para telemetria e logs estruturados em formato JSON nativo.
 
   - **Scripts de Automação:** Configure os scripts do `package.json` de forma previsível (ex: `build`, `start:dev`, `test`, `test:e2e`, e automações do Prisma como `prisma:generate` e `prisma:migrate`).
 
