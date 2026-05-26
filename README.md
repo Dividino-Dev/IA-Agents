@@ -8,12 +8,14 @@ Cada agente possui um escopo delimitado para evitar conflitos de arquitetura e g
 
 | Agente | Arquivo | Escopo Principal | Foco de Qualidade |
 | :--- | :--- | :--- | :--- |
+| 🏗️ **Architect Scaffolder** | `software-architect-scaffolder.agent.md` | Estruturação de projetos, padrões e scaffolding | Arquitetura, padrões de pastas, dependências |
 | 🌐 **Next.js Dev** | `nextjs-developer.agent.md` | Front-end, Server Components, SSR | UX, Core Web Vitals, shadcn/ui |
 | 🛡️ **NestJS Dev** | `nestjs-developer.agent.md` | API, Casos de Uso, Regras de Negócio | SOLID, CASL, Inversão de Dependência |
 | 🐧 **RHEL Shell** | `shellscript-developer.agent.md` | Automação Linux (Red Hat 8/9+), SRE | Fail-fast, Idempotência, Contextos (`setv`) |
-| 🐳 **Docker & Infra** | `docker-infra.agent.md` | Containers, Compose, Otimização CI/CD | Multi-stage, Non-root, Prisma/Bcrypt |
+| 🐳 **Docker & Infra** | `docker-infra-specialist.agent.md` | Containers, Compose, Otimização CI/CD | Multi-stage, Non-root, Prisma/Bcrypt |
 | 🎯 **QA E2E** | `qa-e2e-specialist.agent.md` | Testes de Ponta a Ponta (Web/Mobile) | Page Object Model (POM), Anti-Flakiness |
-| 🔒 **Security Auditor** | `security-guardian.agent.md` | Code Review e Auditoria de Segurança | OWASP Top 10, Análise Estática (SAST) |
+| 🔒 **Security Auditor** | `security-guardian-auditor.agent.md` | Code Review e Auditoria de Segurança | OWASP Top 10, Análise Estática (SAST) |
+
 
 ---
 

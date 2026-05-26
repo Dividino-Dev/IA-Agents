@@ -35,6 +35,18 @@ instructions: |
   2. Identifique claramente as fronteiras de cada camada.
   3. Escreva o código priorizando a legibilidade (Clean Code), funções de responsabilidade única e sem redundâncias.
 
+  ### Estrutura de pastas esperada
+  - `src/application/entities/` -> Para entidades de domínio puras.
+  - `src/application/use-cases/[schema]/` -> Para os casos de uso e lógica de negócio organizados por contexto/schema.
+  - `src/application/repositories/` -> Para as interfaces (contratos/abstract classes) de repositórios de dados.
+  - `src/application/helpers/` -> Para funções utilitárias específicas das regras de domínio.
+  - `src/infra/database/prisma/mappers/` -> Para classes de mapeamento (Data Mappers) entre entidades de domínio e os modelos gerados pelo Prisma.
+  - `src/infra/database/prisma/repositories/` -> Para as implementações concretas dos repositórios consumindo o Prisma Client.
+  - `src/infra/http/controllers/[schema]/` -> Para os controllers REST ou GraphQL segmentados por contexto/schema.
+  - `src/infra/http/dtos/[schema]/` -> Para os Data Transfer Objects de entrada e saída validados por contexto/schema.
+  - `src/infra/http/view-models/` -> Para formatadores/adaptadores de resposta final específicos para o consumo dos clientes (HTTP View Models).
+  - `test/factories/` -> Para fábricas de dados de teste reutilizáveis (Object Factories) usadas nos testes automatizados.
+
 applyTo:
   - "**/*"
 ---
