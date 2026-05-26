@@ -16,8 +16,47 @@ Cada agente possui um escopo delimitado para evitar conflitos de arquitetura e g
 | 🎯 **QA E2E** | `qa-e2e-specialist.agent.md` | Testes de Ponta a Ponta (Web/Mobile) | Page Object Model (POM), Anti-Flakiness |
 | 🔒 **Security Auditor** | `security-guardian-auditor.agent.md` | Code Review e Auditoria de Segurança | OWASP Top 10, Análise Estática (SAST) |
 
-
 ---
+
+## 🔁 Sequência de Utilização
+
+[Pedido Inicial]
+	 │
+	 ▼
+ 0. Scaffolder (Architect Scaffolder) ──► (Cria a casca perfeita do projeto: estrutura de pastas, módulos, configs e boilerplate — não implementa lógica de negócio)
+	 │
+	 ▼
+ 1. NestJS Developer  ──► (Gera a regra de negócio e o contrato da API)
+	 │
+	 ▼
+ 2. Nextjs Developer  ──► (Lê o contrato da API e constrói a interface Web)
+	 │
+	 ▼
+ 3. Mobile Developer  ──► (Construído em paralelo ou após a Web para as telas nativas)
+	 │
+	 ▼
+ 4. Docker Specialist ──► (Lê o código do NestJS/Next.js e cria as imagens/compose)
+	 │
+	 ▼
+ 5. QA E2E Specialist ──► (Lê as telas e contratos para criar os cenários de teste)
+	 │
+	 ▼
+ 6. Security Guardian ──► (Faz o pente fino em todo o código e infraestrutura)
+
+```mermaid
+flowchart TD
+  PedidoInicial([Pedido Inicial])
+  Scaffolder0[["0. Scaffolder<br/>(Architect Scaffolder)"]]
+  NestJS1[["1. NestJS Developer<br/>(Regra de negócio & contrato API)"]]
+  Nextjs2[["2. Nextjs Developer<br/>(Interface Web)"]]
+  Mobile3[["3. Mobile Developer<br/>(Apps Nativos)"]]
+  Docker4[["4. Docker Specialist<br/>(Imagens & Compose)"]]
+  QA5[["5. QA E2E Specialist<br/>(Cenários de teste)"]]
+  Security6[["6. Security Guardian<br/>(Auditoria & Segurança)"]]
+
+  PedidoInicial --> Scaffolder0 --> NestJS1 --> Nextjs2 --> Mobile3 --> Docker4 --> QA5 --> Security6
+```
+
 
 ## 📋 Padrão de Solicitação (Prompt Template)
 
